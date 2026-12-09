@@ -59,6 +59,7 @@ export default function App() {
     )
     .find((data) => data?.seo?.languageKey)?.seo;
   const queryLang = routeSeo?.languageKey || "en";
+  const queryLanguageName = routeSeo?.languageName || "English";
 
   const updateSearchParams = useCallback(
     (lang: string | null, languageName: string | null, filter: string | null) => {
@@ -97,7 +98,7 @@ export default function App() {
             onSearch={(value) =>
               updateSearchParams(
                 queryLang,
-                routeSeo?.languageName || null,
+                queryLanguageName,
                 value,
               )
             }
@@ -106,7 +107,7 @@ export default function App() {
             }
             filter={queryFilter}
             language={queryLang}
-            languageName={routeSeo?.languageName}
+            languageName={queryLanguageName}
           />
         </Header>
         <Content>

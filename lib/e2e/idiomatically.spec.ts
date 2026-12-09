@@ -1181,6 +1181,21 @@ test('idiom form validates required fields and duplicate titles', async ({ page 
   await expect(page.getByRole('alert')).toContainText('This idiom already exists');
 });
 
+test('search from non-list pages uses the default language route', async ({ page }) => {
+  await loginAs(page, 'Administrator');
+  await createEnglishIdiomViaApi(page, 'Under the weather', 'To feel unwell.');
+  await createEnglishIdiomViaApi(page, 'Piece of cake', 'Something easy.');
+
+  for (const route of ['/about', '/partners', '/idioms/under-the-weather/update', '/new']) {
+    await gotoHydrated(page, route);
+    await page.getByRole('searchbox', { name: 'Find an idiom' }).fill('Under the weather');
+    await page.getByRole('button', { name: 'search' }).click();
+    await expect(page).toHaveURL('/languages/english/idioms?q=Under+the+weather');
+    await expect(page.getByText('Under the weather', { exact: true })).toBeVisible();
+    await expect(page.getByText('Piece of cake', { exact: true })).not.toBeVisible();
+  }
+});
+
 test('search and pagination preserve filters in deep links', async ({ page }) => {
   await loginAs(page, 'Administrator');
   for (let index = 1; index <= 12; index++) {

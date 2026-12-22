@@ -18,7 +18,7 @@
     "@sendgrid/mail": "^8.1.6",
     "@twemoji/parser": "^15.1.1",
     "antd": "^6.6.5",
-    "better-auth": "^1.7.7",
+    "better-auth": "^1.7.16",
     "compression": "^1.8.2",
     "countries-list": "^3.4.1",
     "cron": "^4.4.0",
